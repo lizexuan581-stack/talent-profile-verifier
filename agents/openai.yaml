@@ -1,0 +1,4 @@
+interface:
+  display_name: "人才信息核验与34列输出"
+  short_description: "身份消歧、多源取证、现职校准与固定列人才档案输出"
+  default_prompt: "Use $talent-profile-verifier to verify this person, preserve protected fields, and return a source-backed 34-column TSV record."

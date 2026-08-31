@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Talent Profile Verifier：人才履历多源核验、身份消歧、现职校准与34列TSV输出 Skill。">
+  <title>Talent Profile Verifier</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <nav><span class="brand">Talent Profile Verifier</span><a href="https://github.com/lizexuan581-stack/talent-profile-verifier">GitHub ↗</a></nav>
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">OPEN SOURCE · AI SKILL</p>
+        <h1>把人才检索变成<br><span>可审计的事实核验</span></h1>
+        <p class="lead">身份消歧、多源取证、现职时效检查、教育时间非推算处理，以及严格的34/35列TSV输出。</p>
+        <div class="actions"><a class="button primary" href="https://github.com/lizexuan581-stack/talent-profile-verifier">查看仓库</a><a class="button" href="#workflow">了解流程</a></div>
+      </div>
+      <div class="terminal" aria-label="example prompt"><div class="dots">● ● ●</div><pre><code>Use $talent-profile-verifier
+
+中文名-English Name-Institution
+
+✓ identity anchors
+✓ current affiliation
+✓ direct date evidence
+✓ 34-column TSV
+✓ source links</code></pre></div>
+    </div>
+  </header>
+
+  <main>
+    <section class="metrics">
+      <article><strong>34 / 35</strong><span>固定字段模板</span></article>
+      <article><strong>2–3</strong><span>身份锚点</span></article>
+      <article><strong>A–D</strong><span>来源证据等级</span></article>
+      <article><strong>0</strong><span>允许推算的日期</span></article>
+    </section>
+
+    <section id="workflow">
+      <p class="eyebrow">WORKFLOW</p><h2>六道质量门</h2>
+      <div class="cards">
+        <article><b>01</b><h3>锁定人物</h3><p>姓名、单位、院系、邮箱、研究方向至少两项闭环，主动排除同名候选。</p></article>
+        <article><b>02</b><h3>打开原始页</h3><p>不使用搜索摘要充当证据；优先当前机构、政府、科学院和专业学会官方页面。</p></article>
+        <article><b>03</b><h3>校准当前状态</h3><p>识别过期主页、卸任职务和奖项时单位，按执行当天核验真实现职。</p></article>
+        <article><b>04</b><h3>拒绝时间推算</h3><p>只有学位结束年就写“—YYYY”；没有证据的入学时间保持空白。</p></article>
+        <article><b>05</b><h3>保护原始字段</h3><p>英文名、人才来源、年份、子奖项和学科字段逐字保存，单位变更需完整证据链。</p></article>
+        <article><b>06</b><h3>机器校验</h3><p>脚本检查列数、空位、保护字段、占位日期、主页格式和证据账本。</p></article>
+      </div>
+    </section>
+
+    <section class="split">
+      <div><p class="eyebrow">USE ANY MODEL</p><h2>Codex Skill + 通用提示词</h2><p>仓库同时提供 Codex 原生 Skill、跨模型系统提示词、API 适配器、JSON Schema 和无第三方依赖的校验脚本。</p></div>
+      <pre><code>python scripts/validate_tsv.py result.tsv --columns 34
+python scripts/validate_evidence.py evidence.json</code></pre>
+    </section>
+
+    <section><p class="eyebrow">NON-NEGOTIABLE</p><h2>宁可留空，也不制造确定性</h2><div class="rules"><span>不混同名人物</span><span>不反推入学时间</span><span>不保留过期现职</span><span>不返回打不开的主页</span><span>不上传密钥与Cookie</span><span>不删除空列占位</span></div></section>
+  </main>
+
+  <footer><span>Talent Profile Verifier · MIT License</span><span>Built from a real-world talent verification workflow</span></footer>
+</body>
+</html>

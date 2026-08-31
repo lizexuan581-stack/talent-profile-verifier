@@ -1,0 +1,22 @@
+{
+  "identity": {
+    "input_name": "Example Scholar",
+    "input_institution": "Example University",
+    "anchors": [
+      "name + institution",
+      "official email + research field"
+    ]
+  },
+  "accessed_on": "2026-08-31",
+  "facts": [
+    {
+      "field": "现任职务",
+      "value": "Professor",
+      "url": "https://example.edu/people/example-scholar",
+      "source_grade": "A",
+      "evidence_type": "direct",
+      "page_date": "2026",
+      "note": "Current official faculty page"
+    }
+  ]
+}

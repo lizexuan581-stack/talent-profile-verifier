@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Talent Profile Evidence Ledger",
+  "type": "object",
+  "required": ["identity", "accessed_on", "facts"],
+  "properties": {
+    "identity": {
+      "type": "object",
+      "required": ["input_name", "input_institution", "anchors"],
+      "properties": {
+        "input_name": {"type": "string"},
+        "input_institution": {"type": "string"},
+        "anchors": {"type": "array", "minItems": 2, "items": {"type": "string"}}
+      }
+    },
+    "accessed_on": {"type": "string", "format": "date"},
+    "facts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["field", "value", "url", "source_grade", "evidence_type"],
+        "properties": {
+          "field": {"type": "string"},
+          "value": {"type": "string"},
+          "url": {"type": "string", "format": "uri"},
+          "source_grade": {"enum": ["A", "B", "C", "D"]},
+          "evidence_type": {"enum": ["direct", "corroborating", "conflicting"]},
+          "page_date": {"type": "string"},
+          "note": {"type": "string"}
+        }
+      }
+    }
+  }
+}
